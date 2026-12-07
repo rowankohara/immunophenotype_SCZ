@@ -207,16 +207,79 @@ obj <- AddMetaData(
 ### Supplemental Fig 1 ----
 pdf("plots/LISI_results_kelly.pdf", width = 20, height = 12)
 p1 <- FeaturePlot(obj, features = "iLISI") +
-        #labs(title = "iLISI") +
+        labs(title = "iLISI") +
         theme(plot.title = element_text(size = 40)) +
         theme_void()
 p2 <- FeaturePlot(obj, features = "cLISI") +
-        #labs(title = "cLISI") +
+        labs(title = "cLISI") +
         theme(plot.title = element_text(size = 40)) +
         theme_void()
 print(p1 | p2)
 dev.off()
 
 
+# Cluster Markers ----
+all.markers <- FindAllMarkers(obj)
+write.csv(all.markers, "data/dge_stats_cluster_markers.csv")
+
+
+# Quality Metrics ---
+pdf("plots/sample_nCounts_RNA.pdf", width = 14, height = 10)
+VlnPlot(obj, 
+	features = "nCount_RNA", 
+	group.by = "sample") +
+	labs(title = "nCount_RNA",
+	     x = "Sample") + 
+	theme(plot.title = element_text(size = 20),
+	      legend.position = "none")
+dev.off()
+
+
+pdf("plots/sample_nFeature_RNA.pdf", width = 14, height = 10)
+VlnPlot(obj,
+        features = "nFeature_RNA",
+        group.by = "sample") +
+        labs(title = "nFeature_RNA",
+             x = "Sample") +
+        theme(plot.title = element_text(size = 20),
+	      plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "pt"),
+              legend.position = "none")
+dev.off()
+
+
+pdf("plots/sample_percent.mt.pdf", width = 14, height = 10)
+VlnPlot(obj,
+        features = "percent.mt",
+        group.by = "sample") +
+        labs(title = "percent.mt",
+             x = "Sample") +
+        theme(plot.title = element_text(size = 20),
+	      plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "pt"),
+              legend.position = "none")
+dev.off()
+
+
+pdf("plots/sample_iLISI.pdf", width = 14, height = 10)
+VlnPlot(obj,
+        features = "iLISI",
+        group.by = "sample") +
+        labs(title = "iLISI",
+             x = "Sample") +
+        theme(plot.title = element_text(size = 20),
+              plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "pt"),
+              legend.position = "none")
+dev.off()
+
+
+pdf("plots/sample_cLISI.pdf", width = 14, height = 10)
+VlnPlot(obj,
+        features = "cLISI",
+        group.by = "sample") +
+        labs(title = "cLISI",
+             x = "Sample") +
+        theme(plot.title = element_text(size = 20),
+              plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "pt"),
+              legend.position = "none")
+dev.off()
 
 
